@@ -1,0 +1,27 @@
+# Node modules (HUGE folder that should never be pushed)
+node_modules/
+
+# Environment variables (your secrets)
+.env
+
+# Logs
+logs
+*.log
+npm-debug.log*
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# IDE/editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build folders (if you have a frontend build process)
+dist/
+build/
+
+# Optional: ignore coverage reports from testing
+coverage/

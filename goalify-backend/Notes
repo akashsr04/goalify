@@ -1,0 +1,55 @@
+/your-app
+│
+├── /controllers      → Handle logic (what to do when an endpoint is hit)
+│   └── userController.js
+│
+├── /models           → Define your MongoDB schemas
+│   └── user.js       → User and Goal schema here
+│
+├── /routes           → Define your routes/endpoints
+│   └── userRoutes.js → Routes for login, register, goal operations
+│
+├── /views            → (Optional for backend API) Used if you're rendering HTML with a templating engine like EJS or Pug
+│
+├── app.js or server.js → Main entry point
+
+* For now I am not using email authentication. MUST add
+it later
+* syl1 : in controller/userController : Can be modified to hide password 
+when repsonse is sent back. Will dive into it later
+* Have to add logic like the parent goal completed can
+be true only if child goals have been achieved
+API
+    /api/users/register 
+    /api/goals
+
+    UserId : 682cc1749c3f9e11b8dbcfc7
+    Parent Goal : Live Clean : 68335703593a8aa6b4e7a36f
+    Child Goal : Practice Gratitude : 
+
+Finish Button
+Dark Mode
+Logo
+//Do wrestling is 100% completed but not showing pending    
+
+FINISH -
+    1. BACKEND : All children recursively must be completed : true
+    2. FRONTEND: 
+        Current issues:
+            i.  The edit UI pulls up. I want to show a Are you Sure ? Card
+                and make the update
+            ii.  Currently when I go back and come to a goal. Somtimes the pending
+                part is changed.
+            iii. If we press on a finish button whose children are pending
+                the button gets sticked through and all but progress
+                is 0 % 
+* Showing all goals
+* Can add new goals
+* Edits - check
+* Delete - check
+* 
+
+transition-colors duration-500
+${theme ==='light' ? '':'' }
+
+* On clicking Goalify it should go back to yearly goals
