@@ -1,12 +1,12 @@
 const mongoose = require("mongoose")
 const { Schema } = require("mongoose")
+require('dotenv').config();
 //Connection
 
 const connectDB = async() =>{
     try{
-        await mongoose.connect("mongodb://localhost:27017/sitedata",{
-        //useNewUrlParser:true,
-        //useUnifiedTopology:true
+        await mongoose.connect(process.env.MONGODB_URI,{
+       
         })
         console.log('Database connected successfully')
     }

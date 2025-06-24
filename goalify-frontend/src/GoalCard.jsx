@@ -28,7 +28,7 @@ export default function GoalCard({
   const computeProgress = async () => {
     try {
       const { data: children } = await axios.get(
-        `http://localhost:3000/api/goals/children/${goal._id}`
+        `${REACT_BACK}/api/goals/children/${goal._id}`
       );
       if (children.length === 0) {
         setProgress(goal.completed ? 100 : 0);
@@ -45,7 +45,7 @@ export default function GoalCard({
     setLoading(true);
     try {
       const { data } = await axios.patch(
-        `http://localhost:3000/api/goals/${goal._id}/complete`
+        `${REACT_BACK}/api/goals/${goal._id}/complete`
       );
       setCompleted(data.goal.completed);
       if (onStatusChange) {

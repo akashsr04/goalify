@@ -62,7 +62,6 @@ const createGoal = async (req, res) => {
 };
 const deleteGoal = async (req, res) => {
     try {
-      //console.log(`Goal id : ${id}`)
       const { id } = req.params;
   
       const goalToDelete = await goal.findById(id);
@@ -70,7 +69,6 @@ const deleteGoal = async (req, res) => {
         return res.status(404).json({ message: 'Goal not found' });
       }
   
-      // Recursive delete
       const deleteRecursively = async (goalId) => {
         const children = await goal.find({ parentGoal: goalId });
         for (const child of children) {
@@ -99,8 +97,6 @@ const updateGoal = async (req, res) => {
     }
 
     const newDueDate = new Date(dueDate);
-
-    // 1. Check if the new dueDate is BEFORE parent's dueDate (if exists)
     if (goalToUpdate.parentGoal) {
       const parent = await goal.findById(goalToUpdate.parentGoal);      if (parent && newDueDate > new Date(parent.dueDate)) {
         return res.status(400).json({
@@ -109,7 +105,6 @@ const updateGoal = async (req, res) => {
       }
     }
 
-    // Check if the new dueDate is after all children's dueDates
     const children = await goal.find({ parentGoal: goalToUpdate._id });
     for (const child of children) {
       if (newDueDate < new Date(child.dueDate)) {
@@ -119,7 +114,6 @@ const updateGoal = async (req, res) => {
       }
     }
 
-    // Update fields
     goalToUpdate.title = title;
     goalToUpdate.description = description;
     goalToUpdate.dueDate = newDueDate;
@@ -133,7 +127,6 @@ const updateGoal = async (req, res) => {
   }
 };
 
-// Recursively marks this goal and all children to newStatus
 const toggleGoalAndSubgoals = async (goalId, newStatus) => {
   await goal.findByIdAndUpdate(goalId, { completed: newStatus });
 
@@ -143,7 +136,6 @@ const toggleGoalAndSubgoals = async (goalId, newStatus) => {
   }
 };
 
-// Recursively update parent goals if all their children are completed
 const updateParentStatusIfNeeded = async (goalId, newStatus) => {
   const goalDoc = await goal.findById(goalId);
   if (!goalDoc || !goalDoc.parentGoal) return;
@@ -156,11 +148,10 @@ const updateParentStatusIfNeeded = async (goalId, newStatus) => {
 
   if (allSiblingsCompleted) {
     await goal.findByIdAndUpdate(parent._id, { completed: newStatus });
-    await updateParentStatusIfNeeded(parent._id, newStatus); // ⬆️ Recurse up the tree
+    await updateParentStatusIfNeeded(parent._id, newStatus); 
   }
 };
 
-// PATCH /api/goals/:id/complete
 const toggleGoalCompletion = async (req, res) => {
   try {
     const { id } = req.params;
@@ -172,10 +163,8 @@ const toggleGoalCompletion = async (req, res) => {
 
     const newStatus = !existing.completed;
 
-    // ✅ Step 1: Update goal and all children
     await toggleGoalAndSubgoals(id, newStatus);
 
-    // ✅ Step 2: If marking complete, go up and check parents
     await updateParentStatusIfNeeded(id, newStatus);
 
     const updatedGoal = await goal.findById(id);
@@ -191,7 +180,6 @@ const getGoal = async (req, res) => {
   try {
     const { userId, type, parentGoal } = req.query;
 
-    // Build the query object
     const query = {};
 
     if (parentGoal) {
