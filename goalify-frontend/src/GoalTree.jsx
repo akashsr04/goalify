@@ -54,7 +54,7 @@ const GoalTree = ({ goal = null, user, onBack , goalPath = []}) => {
               type: 'yearly'
             };
 
-        const res = await axios.get(`${REACT_BACK}/api/goals`, { params });
+        const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/goals`, { params });
         setChildGoals(res.data);
       } catch (err) {
         console.error('Error fetching goals:', err);
@@ -86,7 +86,7 @@ const GoalTree = ({ goal = null, user, onBack , goalPath = []}) => {
         parentGoal: goal ? goal._id : null
       };
 
-      const res = await axios.post(`${REACT_BACK}/api/goals`, newGoal);
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/goals`, newGoal);
       setChildGoals(prev => [...prev, res.data.goal]);
       setFormData({ title: '', description: '', dueDate: '' });
       setShowForm(false);
@@ -115,7 +115,7 @@ const GoalTree = ({ goal = null, user, onBack , goalPath = []}) => {
     }
 
     try {
-      await axios.put(`${REACT_BACK}/api/goals/${editGoal._id}`, editGoal);
+      await axios.put(`${import.meta.env.VITE_API_URL}/api/goals/${editGoal._id}`, editGoal);
       setChildGoals(prev =>
         prev.map(g => g._id === editGoal._id ? editGoal : g)
       );
@@ -128,7 +128,7 @@ const GoalTree = ({ goal = null, user, onBack , goalPath = []}) => {
 
   const handleDeleteGoal = async (goalId) => {
     try {
-      await axios.delete(`${REACT_BACK}/api/goals/${goalId}`);
+      await axios.delete(`${import.meta.env.VITE_API_URL}/api/goals/${goalId}`);
       setChildGoals(prev => prev.filter(g => g._id !== goalId));
     } catch (err) {
       console.error("Failed to delete goal", err);

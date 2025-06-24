@@ -15,7 +15,7 @@ export default function Login({ onLogin }) {
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post(`${REACT_BACK}/api/users/login`, {
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/users/login`, {
         email,
         password,
       });

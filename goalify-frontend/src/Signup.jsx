@@ -23,7 +23,7 @@ export default function Signup() {
     setError("");
     setMessage("");
     try {
-      const res = await axios.post(`${REACT_BACK}/api/users/register`, {
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/users/register`, {
         username: formData.username,
         email: formData.email,
         password: formData.password,
@@ -41,7 +41,7 @@ export default function Signup() {
     setError("");
     setMessage("");
     try {
-      const res = await axios.post(`${REACT_BACK}/api/users/verify`, {
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/users/verify`, {
         email: formData.email,
         otp: formData.otp,
       });
