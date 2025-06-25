@@ -121,11 +121,6 @@ function App() {
       </button>
     ) : (
       <>
-        <Link to="/login">
-          <button className="bg-blue-600 text-white font-bold text-xs md:text-sm px-3 md:px-4 py-1.5 md:py-2 rounded-lg hover:bg-blue-700">
-            Login
-          </button>
-        </Link>
         <Link to="/register">
           <button className="bg-green-600 text-white font-bold text-xs md:text-sm px-3 md:px-4 py-1.5 md:py-2 rounded-lg hover:bg-green-700">
             Signup
