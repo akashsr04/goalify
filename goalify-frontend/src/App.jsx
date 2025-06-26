@@ -131,9 +131,6 @@ function App() {
   </div>
 </header>
 
-
-
-
         {/* Main Content */}
         <main
           className={`pt-1 ${
