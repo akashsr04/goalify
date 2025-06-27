@@ -28,8 +28,8 @@ mongoose.connect(MONGODB_URI, {
 });
 
 // Routes
-app.use('/api/users', userRoutes);
-app.use('/api/goals', goalRoutes);
+app.use('/api', userRoutes);
+app.use('/api', goalRoutes);
 
 // Health Check
 app.get('/', (req, res) => {
