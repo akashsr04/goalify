@@ -77,40 +77,50 @@ function App() {
     theme === "light" ? "bg-white" : "bg-gray-900"
   } shadow-md py-3 px-4 flex items-center justify-between transition-colors duration-150`}
 >
-  {/* Left Spacer */}
-  <div className="w-1/3" />
+ {/* Left Spacer with Text */}
+ <div className="w-1/3 flex items-center">
+  <a
+    href="https://www.linkedin.com/in/akashsr04/"
+    target="_blank"
+    rel="noopener noreferrer"
+    className={`${theme === 'light' ? 'text-black' : 'text-white'} hover:underline cursor-pointer font-extrabold md:text-[10px] ml-1 text-[8px]`}
+  >
+    AKASHSR LABS
+  </a>
+</div>
 
-  {/* Centered GOALIFY */}
-  <div className="w-1/3 flex justify-center">
-    <Link to={user?"/":"/login"}>
-      <button
-        className={`text-2xl md:text-3xl px-4 py-2 rounded-lg font-extrabold cursor-pointer ${
-          theme === "light" ? "text-gray-800" : "text-white"
-        }`}
-      >
-        GOALIFY
-      </button>
-    </Link>
-  </div>
 
-  {/* Right-side Buttons */}
-  <div className="w-1/3 flex justify-end items-center space-x-2 md:space-x-3">
+{/* Centered GOALIFY */}
+<div className="w-1/3 flex justify-center">
+  <Link to={user ? "/" : "/login"}>
     <button
-      onClick={handleImageClick}
-      className={`${
-        theme === "light" ? "hover:bg-gray-300" : "hover:bg-gray-500"
-      } hover:bg-opacity-30 p-1 rounded-full transition`}
+      className={`text-2xl md:text-3xl px-4 py-2 rounded-lg font-extrabold cursor-pointer ${
+        theme === "light" ? "text-gray-800" : "text-white"
+      }`}
     >
-      <img
-        src={
-          theme === "light"
-            ? "/assets/icons/light-mode.png"
-            : "/assets/icons/night-mode.png"
-        }
-        alt="Toggle Theme"
-        className="w-5 h-5 md:w-7 md:h-7 object-contain cursor-pointer"
-      />
+      GOALIFY
     </button>
+  </Link>
+</div>
+
+{/* Right-side Buttons */}
+<div className="w-1/3 flex justify-end items-center space-x-2 md:space-x-3">
+  <button
+    onClick={handleImageClick}
+    className={`${
+      theme === "light" ? "hover:bg-gray-300" : "hover:bg-gray-500"
+    } hover:bg-opacity-30 p-1 rounded-full transition`}
+  >
+    <img
+      src={
+        theme === "light"
+          ? "/assets/icons/light-mode.png"
+          : "/assets/icons/night-mode.png"
+      }
+      alt="Toggle Theme"
+      className="w-5 h-5 md:w-7 md:h-7 object-contain cursor-pointer"
+    />
+  </button>
 
     {user ? (
       <button
